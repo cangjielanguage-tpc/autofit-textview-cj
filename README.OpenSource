@@ -1,11 +1,11 @@
 [
     {
-        "Name": " xxx",
-        "License": " Apache License ",
-        "License File": " LICENSE ",
-        "Version Number": " v2.0 ",
-        "Owner": "xxx"
-        "Upstream URL": "https://github.com/xxx",
-        "Description": " xxx."
+        "Name": " autofittextview",
+        "License": " Apache 2.0 ",
+        "License File": "LICENSE",
+        "Version Number": "0.0.1 ",
+        "Owner": "grantland"
+        "Upstream URL": "https://github.com/grantland/android-autofittextview",
+        "Description": " A TextView that automatically resizes text to fit perfectly within its bounds."
     }
 ]
