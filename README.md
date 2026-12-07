@@ -4,9 +4,9 @@
 
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.56.4-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.1.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
@@ -31,11 +31,10 @@
 │      └─main
 │          ├─cangjie
 │          └─resources
-├─autofittextview4cj
+├─autofittextview
 │  └─src
 │      └─main
 │          ├─cangjie
-│          │  └─src
 │          └─resources
 └─hvigor
 
@@ -48,11 +47,11 @@
 - `entry src main` APP项目目录
 - `entry src main cangjie` 仓颉代码目录
 - `entry src main resources` 资源文件目录
-- `autofittextview4cj` 工程模块 - 编译生成一个har包
-- `autofittextview4cj src` 模块代码目录
-- `autofittextview4cj src main` 模块项目目录
-- `autofittextview4cj src main cangjie` 仓颉代码目录
-- `autofittextview4cj src main resources` 资源文件目录
+- `autofittextview` 工程模块 - 编译生成一个har包
+- `autofittextview src` 模块代码目录
+- `autofittextview src main` 模块项目目录
+- `autofittextview src main cangjie` 仓颉代码目录
+- `autofittextview src main resources` 资源文件目录
 - `hvigor` 构建工具目录
 
 ### 接口说明
@@ -65,8 +64,8 @@
 
 1. 通过module引入
     1. 克隆下载项目
-    2. 将library模块拷贝到应用项目下
-    3. 修改自身应用 entry 下的 oh-package.json5 文件，在 dependencies 字段添加 "autofittextview4cj": "file:../autofittextview4cj"
+    2. 将 autofittextview 模块拷贝到应用项目下
+    3. 修改自身应用 entry 下的 oh-package.json5 文件，在 dependencies 字段添加 "autofittextview": "file:../autofittextview"
        ```json
        {
           "name": "entry",
@@ -76,29 +75,24 @@
           "author": "",
           "license": "",
          "dependencies": {
-             "autofittextview4cj": "file:../autofittextview4cj"
+             "autofittextview": "file:../autofittextview"
          }
        }
        ```
-    4. 修改自身应用 entry/src/main/cangjie 下的 cjpm.toml 文件，在 [dependencies] 字段下添加
+    4. 修改自身应用 entry 下的 cjpm.toml 文件，在 [dependencies] 字段下添加
         ``` toml
-        [dependencies.autofittextview4cj]
-          path = "../../../../autofittextview4cj/src/main/cangjie"
-          version = "1.0.0"
+        [dependencies.autofittextview]
+          path = "../autofittextview"
         ```
        toml变为
         ``` toml
         [dependencies]
-          [dependencies.cj_res_entry]
-            path = "./cj_res"
-            version = "1.0.0"
-          [dependencies.autofittextview4cj]
-            path = "../../../../autofittextview4cj/src/main/cangjie"
-            version = "1.0.0"
+          [dependencies.autofittextview]
+            path = "../autofittextview"
         ```
-    5. 在项目中使用 import autofittextview4cj.* 引用该项目
+    5. 在项目中使用 import autofittextview.* 引用该项目
        ```cangjie
-       import autofittextview4cj.*
+       import autofittextview.*
        ```
 ### 预览效果
 
@@ -190,8 +184,10 @@ class EntryView {
 
 ## 约束与限制
 
-1. 当前基于 deveco-studio-5.0.3.910 版本实现
+在下述版本验证通过：
 
+    DevEco Studio 6.1.1 Release(6.1.1.280)
+- SdkVersion需使用20及以上版本
 ## 开源协议
 
 本项目基于 [Apache License 2.0](./LICENSE) ，请自由的享受和参与开源。
