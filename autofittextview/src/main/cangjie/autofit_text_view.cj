@@ -1,4 +1,4 @@
-package autofittextview4cj
+package autofittextview
 
 import ohos.state_manage.*
 import ohos.state_macro_manage.*
